@@ -38,3 +38,19 @@ Running `auto-tune.bat` creates the following files in the same folder:
   - `7.5–9.4 GB` → `series-s`, `stream-budget 3800 MB`, `performance`, `MEDIUM` preset;
   - `< 7.5 GB` → `series-s`, `stream-budget 2600 MB`, `performance`, `LOW` preset (RT and Frame Generation disabled).
 - **CPU & RAM:** automatically scales `subrenderWorkers`, `LARP_DSTORAGE_WORKERS`, and `LARP_DSTORAGE_STAGING_MB`.
+
+## Security & Transparency
+
+- **100% plain-text scripts:** there are no compiled `.exe` or `.dll` files in this repository — only readable `.bat` scripts (`auto-tune.bat`, `play-auto-optimized.bat`) and text configs (`.ini`, `.xml`, `.json`).
+- **Offline only:** neither `auto-tune.bat` nor `play-auto-optimized.bat` makes any network requests, downloads files, or sends data anywhere.
+- **No silent changes:** `auto-tune.bat` only reads hardware info (`Get-CimInstance` / `nvidia-smi`), generates configs in its own folder, and asks `[Y/N]` before copying anything to `%APPDATA%\app.skuza.vodka`. Choosing `N` leaves your launcher untouched so you can inspect the generated files first.
+
+## Benchmarks (Before / After)
+
+> Fill in with your real measurements on the same scene and resolution:
+
+| Test System | Xeon E5-2670 v3 / RTX 3080 / 32 GB / 1080p | same |
+| **Avg FPS** | 24 - 30 | 16 - 18 |
+| **1% Low FPS** | 9 | 3 |
+| **VRAM Usage** | 6 | 8 |
+
